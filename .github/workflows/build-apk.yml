@@ -1,3 +1,4 @@
+
 name: Build Night Woods Chase APK
 
 on:
@@ -16,14 +17,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Extract game project
-        run: unzip NightWoodsChase-Android-Project.zip
+      - name: Extract project
+        run: unzip -o NightWoodsChase-Android-Project.zip
 
       - name: Build APK
         run: gradle -p NightWoodsChase-Android :app:assembleDebug
